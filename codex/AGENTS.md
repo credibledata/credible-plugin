@@ -6,8 +6,8 @@ workspace. Tools: `get_context` (find sources/dimensions/measures/views),
 the parameter contracts.
 
 **The full workflow, search-target rules, and Malloy-not-SQL rules ship as skills
-in this plugin** (`malloy-analysis`, `malloy-phrase-detection`, `malloy-analysis-pitfalls`,
-`malloy-queries`, `malloy-charts`, `malloy-patterns`). Consult them — they are
+in this plugin** (`credible-overview`, `malloy-analysis`,
+`malloy-phrase-detection`, `malloy-queries`, `malloy-charts`). Consult them — they are
 the source of truth and supersede this file.
 
 Defaults worth holding before you reach for a skill:
@@ -23,6 +23,8 @@ Defaults worth holding before you reach for a skill:
   filter matching nothing returns wrong results silently, and zero rows is usually
   a query problem, not missing data.
 
-Scope: tools are scoped to the connected workspace. The global connector takes
-`organization`/`workspace` args instead — `list_workspaces` shows what you can
-access; a structured "not found" usually means wrong scope, not missing data.
+Scope: tools are scoped to the connected workspace or package. The global
+connector takes an `organization` arg instead — call `get_context` without it to
+see your organizations, and without `search_targets` to list packages, then a
+package's sources, then a source's fields; a structured "not found" usually
+means wrong scope, not missing data.

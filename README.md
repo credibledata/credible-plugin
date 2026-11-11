@@ -4,14 +4,14 @@ The Credible plugin connects Claude to your [Credible](https://credibledata.com)
 
 The plugin bundles:
 
-- A Streamable HTTP **MCP server** at `https://mcp.credibledata.com/global` exposing the core analysis tools (`list_workspaces`, `get_context`, `execute_query`, `search_malloy_docs`).
-- A set of **Skills** that teach Claude how to use those tools well — phrase detection, Malloy query patterns, chart selection, analysis pitfalls, Malloy docs lookup, and the canonical analysis workflow.
+- A Streamable HTTP **MCP server** at `https://mcp.credibledata.com/global` exposing the core analysis tools (`get_context`, `execute_query`, `search_malloy_docs`).
+- A set of **Skills** that teach Claude how to use those tools well — phrase detection, Malloy query patterns, chart selection, and the canonical analysis workflow.
 
 ## What it does
 
 Once installed, you can ask questions like *"how many active subscribers did we have last month?"* or *"break down revenue by region for Q1"*. The plugin gives Claude the tools and skills to:
 
-1. Discover which Credible workspaces you have access to (`list_workspaces`).
+1. Discover which Credible organizations and packages you have access to (`get_context` with no search).
 2. Search the relevant semantic model for the entities (dimensions, measures, sources) that answer the question (`get_context`).
 3. Compose a valid Malloy query against that model and run it against your warehouse (`execute_query`).
 4. Return rows, summary stats, and chart-ready output to the chat.
@@ -31,14 +31,18 @@ The first time you use the plugin, Claude will prompt you to sign in to Credible
 
 ## Install
 
-### From the community plugin marketplace (recommended)
+### From this repo's marketplace (recommended)
 
 In **Claude Code**:
 
 ```bash
-/plugin marketplace add anthropics/claude-plugins-community
-/plugin install credible@claude-community
+/plugin marketplace add credibledata/credible-plugin
+/plugin install credible@credible
 ```
+
+Credible is also listed in Anthropic's community catalog as `credible@claude-community`, but that
+listing is pinned to a commit that only Anthropic's tooling advances, so it can lag releases by
+weeks or more. This repo's marketplace serves every release the moment it is pushed.
 
 In **Cowork**: open *Organization settings → Plugins → Browse marketplace* and pick **Credible**.
 
@@ -73,9 +77,9 @@ in this repository for installation and OAuth instructions.
 
 ### 1. Sanity check — explore what's available
 
-> *"What Credible workspaces do I have access to, and what kind of data is in each?"*
+> *"What Credible data do I have access to, and what kind of data is in each package?"*
 
-Claude will call `list_workspaces` and summarize the orgs / workspaces it sees, then offer to dive into one. Good first-run prompt to confirm the OAuth flow worked end-to-end.
+Claude will call `get_context` without a search and summarize the organizations and packages it sees, then offer to dive into one. Good first-run prompt to confirm the OAuth flow worked end-to-end.
 
 ### 2. A natural-language data question
 
@@ -87,14 +91,13 @@ Claude will use the plugin's tools and skills to identify the right `revenue` me
 
 > *"Compute year-over-year growth in monthly active users, broken down by plan tier, for the last four quarters."*
 
-Year-over-year comparisons aren't a one-liner in Malloy. Claude will use `get_context` to identify the right active-user measure and the `plan_tier` dimension, look up the time-shifting pattern via `search_malloy_docs` if it's unsure, then compose and run a single query via `execute_query`. The `malloy-analysis-pitfalls` skill flags caveats — for example, the ambiguity in "monthly" (calendar month vs. trailing 30 days) and partial-period under-counts.
+Year-over-year comparisons aren't a one-liner in Malloy. Claude will use `get_context` to identify the right active-user measure and the `plan_tier` dimension, look up the time-shifting pattern via `search_malloy_docs` if it's unsure, then compose and run a single query via `execute_query`. The `malloy-analysis` skill flags caveats — for example, the ambiguity in "monthly" (calendar month vs. trailing 30 days) and partial-period under-counts.
 
 ## Tools
 
 | Tool | What it does | Read-only |
 |---|---|---|
-| `list_workspaces` | Lists every Credible workspace the caller can access, grouped by org. | Yes |
-| `get_context` | Searches a workspace's semantic model for sources, dimensions, measures, views, and dimensional values matching the user's question. | Yes |
+| `get_context` | Searches the semantic models you can access for sources, dimensions, measures, views, and dimensional values matching the user's question. Called without a search, it lists your organizations, an organization's packages, a package's sources, or a source's fields. | Yes |
 | `execute_query` | Executes a Malloy query (or a predefined view) against the workspace and returns rows + render metadata. | Yes (queries cannot mutate data) |
 | `search_malloy_docs` | Searches the Malloy documentation for syntax, language features, and code examples — used by Claude to look up unfamiliar patterns before writing a query. | Yes |
 

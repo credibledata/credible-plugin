@@ -79,18 +79,17 @@ OpenCode registers the following tool names with the `credible_` prefix:
 
 | Tool | What it does |
 |---|---|
-| `credible_list_workspaces` | Lists Credible workspaces available to you. |
-| `credible_get_context` | Searches a workspace semantic model for sources, measures, dimensions, views, and values. |
+| `credible_get_context` | Searches the semantic models you can access for sources, measures, dimensions, views, and values. Without a search it lists your organizations, packages, a package's sources, or a source's fields. |
 | `credible_execute_query` | Executes a read-only Malloy query and returns rows plus render metadata. |
 | `credible_search_malloy_docs` | Searches Malloy documentation for syntax and examples. |
 
-The bundled `credible-analysis` skill is the entry point for data questions. It
+The bundled `malloy-analysis` skill is the entry point for data questions. It
 loads the focused Malloy and analysis skills as needed and requires context
 retrieval before constructing a query.
 
 Example prompts:
 
-- "What Credible workspaces can I access? Use Credible."
+- "What Credible data can I access? Use Credible."
 - "What was total revenue by region last quarter? Use Credible."
 - "Find the documented Malloy pattern for year-over-year growth. Use Credible."
 
@@ -113,9 +112,9 @@ done
 
 ## Workspace Scope
 
-The global endpoint lets the agent call `credible_list_workspaces` and select a
-workspace per request. To lock an installation to one workspace, replace the
-URL in the `credible` MCP entry with:
+The global endpoint lets the agent find your organizations and packages with
+`credible_get_context` and pick per request. To lock an installation to one
+workspace, replace the URL in the `credible` MCP entry with:
 
 ```text
 https://<org>.mcp.credibledata.com/mcp/workspace/<workspace>/

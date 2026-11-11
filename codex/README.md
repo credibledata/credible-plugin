@@ -18,8 +18,8 @@ is invoked. To authenticate ahead of time (or if a browser flow doesn't start):
 codex mcp login Credible
 ```
 
-The bundled skills (`malloy-analysis`, `malloy-phrase-detection`, `malloy-analysis-pitfalls`,
-`malloy-queries`, `malloy-charts`, `malloy-patterns`) plus `AGENTS.md` give the
+The bundled skills (`credible-overview`, `malloy-analysis`,
+`malloy-phrase-detection`, `malloy-queries`, `malloy-charts`) plus `AGENTS.md` give the
 agent the analysis workflow and Malloy rules — the same guidance the Credible
 Claude plugin ships, generated from one source in `ms2data/agent-skills`.
 
