@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "credible",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "The AI Analytics engine - Ask questions of your data and trust the answers. Credible queries your warehouse through Malloy semantic models, so every answer uses your team’s governed definitions.",
   "author": {
     "name": "Credible Data Inc.",

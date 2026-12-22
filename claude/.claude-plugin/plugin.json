@@ -2,7 +2,7 @@
   "name": "credible",
   "displayName": "Credible",
   "description": "The AI Analytics engine - Ask questions of your data and trust the answers. Credible queries your warehouse through Malloy semantic models, so every answer uses your team’s governed definitions.",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "author": {
     "name": "Credible Data Inc.",
     "url": "https://www.credibledata.com/"
@@ -27,8 +27,8 @@
       "url": "https://mcp.credibledata.com/global/",
       "headers": {
         "Credible-Client": "claude-plugin",
-        "Credible-Client-Version": "0.2.3",
-        "Credible-Skills-Version": "v0.0.46"
+        "Credible-Client-Version": "0.2.0",
+        "Credible-Skills-Version": "v0.0.23"
       }
     }
   }

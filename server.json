@@ -3,7 +3,7 @@
   "name": "com.credibledata/credible",
   "title": "Credible",
   "description": "The AI Analytics Engine",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "websiteUrl": "https://www.credibledata.com/",
   "repository": {
     "url": "https://github.com/credibledata/credible-plugin",
@@ -20,7 +20,7 @@
         },
         {
           "name": "Credible-Client-Version",
-          "value": "0.2.3"
+          "value": "0.2.4"
         }
       ]
     }
