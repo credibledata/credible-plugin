@@ -1,13 +1,13 @@
 {
   "name": "credible",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "The AI Analytics engine - Ask questions of your data and trust the answers. Credible queries your warehouse through Malloy semantic models, so every answer uses your team’s governed definitions.",
   "mcpServers": {
     "Credible": {
       "httpUrl": "https://mcp.credibledata.com/global/",
       "headers": {
         "Credible-Client": "gemini-cli",
-        "Credible-Client-Version": "0.2.2",
+        "Credible-Client-Version": "0.2.3",
         "Credible-Skills-Version": "v0.0.46"
       }
     }

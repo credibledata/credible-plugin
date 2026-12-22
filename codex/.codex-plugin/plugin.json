@@ -1,6 +1,6 @@
 {
   "name": "credible",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "The AI Analytics engine - Ask questions of your data and trust the answers. Credible queries your warehouse through Malloy semantic models, so every answer uses your team’s governed definitions.",
   "interface": {
     "displayName": "Credible",

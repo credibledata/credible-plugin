@@ -7,7 +7,7 @@
       "enabled": true,
       "headers": {
         "Credible-Client": "opencode",
-        "Credible-Client-Version": "0.2.2",
+        "Credible-Client-Version": "0.2.3",
         "Credible-Skills-Version": "v0.0.46"
       }
     }
