@@ -4,8 +4,8 @@
       "url": "https://mcp.credibledata.com/global/",
       "http_headers": {
         "Credible-Client": "codex-plugin",
-        "Credible-Client-Version": "0.2.1",
-        "Credible-Skills-Version": "v0.0.34"
+        "Credible-Client-Version": "0.2.2",
+        "Credible-Skills-Version": "v0.0.46"
       }
     }
   }

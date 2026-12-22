@@ -48,10 +48,12 @@ In **Cowork**: open *Organization settings → Plugins → Browse marketplace* a
 
 ### Manually from this repo
 
+The Claude plugin lives in this repo's [`claude/`](./claude) folder. The repo root is the marketplace.
+
 ```bash
 # Claude Code (local clone install)
 git clone https://github.com/credibledata/credible-plugin.git ~/credible-plugins/credible
-claude --plugin-dir ~/credible-plugins/credible
+claude --plugin-dir ~/credible-plugins/credible/claude
 
 # Claude Code CLI marketplace add (no clone)
 /plugin marketplace add credibledata/credible-plugin

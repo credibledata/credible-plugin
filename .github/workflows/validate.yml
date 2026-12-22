@@ -5,11 +5,10 @@ name: validate
 # commit it ingests, so failing here is a strong signal something will bounce.
 # Keep this workflow lightweight so we can iterate quickly.
 #
-# Two validations, because this repo root is both a marketplace and a plugin.
-# Pointing the validator at `.` validates the marketplace catalog (it sees
-# .claude-plugin/marketplace.json) but does not descend into skill frontmatter;
-# pointing it at the plugin manifest deep-validates the plugin and its skills.
-# Run both so a broken SKILL.md still fails CI.
+# Two validations. The Claude plugin lives in ./claude: validating that folder
+# checks the plugin and its skill frontmatter. Validating the repo root checks
+# the marketplace catalog (.claude-plugin/marketplace.json) and its entry's
+# source, but not skills.
 
 on:
   push:
@@ -33,5 +32,5 @@ jobs:
       - name: Validate marketplace catalog
         run: claude plugin validate .
 
-      - name: Validate plugin manifest and skills
-        run: claude plugin validate .claude-plugin/plugin.json
+      - name: Validate the Claude plugin and its skills
+        run: claude plugin validate ./claude

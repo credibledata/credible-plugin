@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.credibledata/credible",
+  "title": "Credible",
+  "description": "The AI Analytics Engine",
+  "version": "0.2.2",
+  "websiteUrl": "https://www.credibledata.com/",
+  "repository": {
+    "url": "https://github.com/credibledata/credible-plugin",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.credibledata.com/global/",
+      "headers": [
+        {
+          "name": "Credible-Client",
+          "value": "mcp-registry"
+        },
+        {
+          "name": "Credible-Client-Version",
+          "value": "0.2.2"
+        }
+      ]
+    }
+  ]
+}

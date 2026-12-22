@@ -1,17 +1,17 @@
 {
   "name": "credible",
   "owner": {
-    "name": "Credible Data",
-    "url": "https://credibledata.com"
+    "name": "Credible Data Inc.",
+    "url": "https://www.credibledata.com/"
   },
-  "description": "Credible analysis tools (Malloy semantic model search, query execution, and analysis skills) for your Credible workspaces.",
+  "description": "The AI Analytics engine - Ask questions of your data and trust the answers. Credible queries your warehouse through Malloy semantic models, so every answer uses your team’s governed definitions.",
   "plugins": [
     {
       "name": "credible",
-      "source": "./",
+      "source": "./claude",
       "displayName": "Credible",
-      "description": "Credible analysis tools (Malloy semantic model search, query execution, and analysis skills) for your Credible workspaces.",
-      "homepage": "https://credibledata.com",
+      "description": "The AI Analytics engine - Ask questions of your data and trust the answers. Credible queries your warehouse through Malloy semantic models, so every answer uses your team’s governed definitions.",
+      "homepage": "https://www.credibledata.com/",
       "category": "Productivity"
     }
   ]
